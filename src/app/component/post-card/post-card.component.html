@@ -1,0 +1,32 @@
+<div class="row" *ngIf="postArr.length>0; else Nopost">
+    <div class="col-md-4" *ngFor="let post of postArr; trackby:trackByFun">
+    <div class="card mt-2">
+    <div class="card-header">
+       {{post.title}}
+    </div>
+    <div class="card-body">
+        {{post.content}}
+    </div>
+    <div class="card-footer">
+      <div class=" d-flex justify-content-between">
+        <button
+        (click)="OnEditPost(post)"
+        mat-mini-fab color="primary">
+          <mat-icon>edit</mat-icon>
+        </button>
+        <button
+        (click)="OnRemove(post.id)"
+        mat-mini-fab color="warn">
+          <mat-icon>delete</mat-icon>
+        </button>
+      </div>
+    </div>
+</div>
+</div>
+</div>
+
+<ng-template #Nopost>
+<p class="alert alert-info">
+    No post data is available!!!
+</p>
+</ng-template>
